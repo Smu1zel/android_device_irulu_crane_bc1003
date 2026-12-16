@@ -1,0 +1,16 @@
+# Android fstab for iRULU AL101 (Allwinner A10 / sun4i) SD card boot
+# MBR layout:
+#   p1: FAT32 boot (zImage, dtb, ramdisk, boot.scr)
+#   p2: ext4  /system
+#   p3: ext4  /vendor
+#   p4: extended container
+#   p5: ext4  /metadata
+#   p6: ext4  /cache
+#   p7: ext4  /data
+#<src>                  <mnt_point> <type> <mnt_flags>                                  <fs_mgr_flags>
+/dev/block/mmcblk0p2    /system     ext4   ro,barrier=1                                 wait,first_stage_mount
+/dev/block/mmcblk0p3    /vendor     ext4   ro,barrier=1                                 wait,first_stage_mount
+/dev/block/mmcblk0p5    /metadata   ext4   noatime,nosuid,nodev                         wait,formattable,first_stage_mount
+/dev/block/mmcblk0p6    /cache      ext4   noatime,nosuid,nodev,nomblk_io_submit        wait,formattable,check
+/dev/block/mmcblk0p7    /data       ext4   noatime,nosuid,nodev,nomblk_io_submit        wait,formattable,check,quota
+/dev/block/zram0        none        swap   defaults                                     zramsize=536870912

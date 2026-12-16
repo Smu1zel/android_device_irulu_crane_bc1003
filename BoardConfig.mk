@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+# BoardConfig for iRULU AL101 (Allwinner A10 / sun4i)
+
+DEVICE_PATH := device/irulu/crane_bc1003
+
+# Architecture (Allwinner A10 = 32-bit ARMv7-A Cortex-A8 with NEON)
+TARGET_ARCH := arm
+TARGET_ARCH_VARIANT := armv7-a-neon
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_VARIANT := cortex-a8
+TARGET_CPU_VARIANT_RUNTIME := cortex-a8
+
+TARGET_BOARD_PLATFORM := sun4i
+TARGET_BOOTLOADER_BOARD_NAME := crane_bc1003
+TARGET_USES_64_BIT_BINDER := true
+
+# Kernel & Bootloader built standalone (mainline U-Boot + Torvalds 6.12 LTS)
+TARGET_NO_BOOTLOADER := true
+TARGET_NO_KERNEL := true
+TARGET_NO_RECOVERY := true
+
+# Ramdisk / Partitions (MBR SD layout: p2=system, p3=vendor, p5=metadata, p6=cache, p7=userdata)
+BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
+BOARD_USES_VENDORIMAGE := true
+TARGET_COPY_OUT_VENDOR := vendor
+
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_SPARSE_EXT_DISABLED := true
+BOARD_FLASH_BLOCK_SIZE := 512
+
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1610612736
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_VENDORIMAGE_PARTITION_SIZE := 268435456
+BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 1073741824
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_CACHEIMAGE_PARTITION_SIZE := 67108864
+
+# Graphics: Mainline Mesa3D (Mali-400 Lima + KMSRO for sun4i-drm) + minigbm + drm_hwcomposer
+BOARD_GPU_DRIVERS := lima kmsro
+USE_OPENGL_RENDERER := true
+TARGET_USES_HWC2 := true
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
+BOARD_USE_LEGACY_UI := false
+
+# Audio (generic / TinyALSA on sun4i-codec)
+BOARD_USES_GENERIC_AUDIO := true
+
+# Wi-Fi (mainline RTL8188EU via rtl8xxxu / nl80211)
+BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+WPA_SUPPLICANT_VERSION := VER_0_8_X
+BOARD_WLAN_DEVICE := rtl8xxxu
+WIFI_DRIVER_MODULE_NAME := ""
+
+# Bluetooth (not populated on AL101)
+BOARD_HAVE_BLUETOOTH := false
+
+# Treble / VNDK / VINTF
+BOARD_VNDK_VERSION := current
+PRODUCT_FULL_TREBLE_OVERRIDE := true
+DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
+
+# SELinux (bringup starts permissive via kernel cmdline)
+SELINUX_IGNORE_NEVERALLOWS := true
+
+# Reduce memory/storage footprint for 1 GB RAM tablet
+MALLOC_SVELTE := true
+SMALLER_FONT_FOOTPRINT := true

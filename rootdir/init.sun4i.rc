@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+# Init script for iRULU AL101 (Allwinner A10 / sun4i)
+
+on early-init
+    # Mainline 6.12 has no /dev/ashmem; use memfd natively
+    setprop sys.use_memfd true
+    setprop persist.sys.fuse true
+
+on init
+    # Enable zRAM swap for 1 GB RAM
+    write /sys/block/zram0/comp_algorithm lz4
+
+on fs
+    mount_all /vendor/etc/fstab.sun4i --early
+
+on late-fs
+    mount_all /vendor/etc/fstab.sun4i --late
+
+on post-fs-data
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+    setprop vold.post_fs_data_done 1
+
+on boot
+    # Enable ADB over TCP (port 5555) for Ethernet / Wi-Fi debugging
+    setprop service.adb.tcp.port 5555
+    start adbd
+
+    # Ensure DRM / GPU nodes are accessible
+    chmod 0666 /dev/dri/card0
+    chmod 0666 /dev/dri/card1
+    chmod 0666 /dev/dri/renderD128
+
+    # Enable zRAM swap
+    swapon_all /vendor/etc/fstab.sun4i

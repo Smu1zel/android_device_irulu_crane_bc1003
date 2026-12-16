@@ -1,0 +1,11 @@
+# DRM / Lima GPU nodes
+/dev/dri/*                0666   system     graphics
+
+# DMA-BUF heaps
+/dev/dma_heap/*           0666   system     graphics
+
+# Backlight
+/sys/class/backlight/backlight brightness 0664 system system
+
+# Input / Sensors
+/dev/iio:device*          0660   system     system
