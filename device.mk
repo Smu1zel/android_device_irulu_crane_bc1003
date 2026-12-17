@@ -82,6 +82,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/fstab.sun4i:$(TARGET_COPY_OUT_RAMDISK)/fstab.sun4i \
     $(LOCAL_PATH)/rootdir/fstab.sun4i:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.sun4i \
     $(LOCAL_PATH)/rootdir/init.sun4i.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.sun4i.rc \
+    $(LOCAL_PATH)/rootdir/boot_diagnostics.sh:$(TARGET_COPY_OUT_VENDOR)/etc/boot_diagnostics.sh \
     $(LOCAL_PATH)/rootdir/ueventd.sun4i.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
 
 # Input configs (sun4i-ts resistive touchscreen + LRADC keys)
