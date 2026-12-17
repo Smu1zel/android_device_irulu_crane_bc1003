@@ -20,6 +20,8 @@ on post-fs-data
     mkdir /data/vendor/wifi 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+    mkdir /mnt/bootlog 0755 root root
+    mount vfat /dev/block/mmcblk0p1 /mnt/bootlog rw,sync
     setprop vold.post_fs_data_done 1
 
 on boot
@@ -34,3 +36,18 @@ on boot
 
     # Enable zRAM swap
     swapon_all /vendor/etc/fstab.sun4i
+
+    # Temporary bringup logging directly to FAT32 BOOT partition (mmcblk0p1)
+    start boot_dmesg
+    start boot_logcat
+
+service boot_dmesg /system/bin/sh -c "dmesg > /mnt/bootlog/dmesg.txt; sleep 20; dmesg > /mnt/bootlog/dmesg_late.txt; getprop > /mnt/bootlog/props.txt; ps -A > /mnt/bootlog/ps.txt; sync"
+    class main
+    user root
+    group root
+    oneshot
+
+service boot_logcat /system/bin/logcat -b all -v time -f /mnt/bootlog/logcat.txt -r 4096 -n 2
+    class main
+    user root
+    group root log

@@ -23,6 +23,7 @@ TARGET_NO_RECOVERY := true
 # Ramdisk / Partitions (MBR SD layout: p2=system, p3=vendor, p5=metadata, p6=cache, p7=userdata)
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
 BOARD_USES_VENDORIMAGE := true
+BOARD_USES_METADATA_PARTITION := true
 TARGET_COPY_OUT_VENDOR := vendor
 
 TARGET_USERIMAGES_USE_EXT4 := true

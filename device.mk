@@ -6,6 +6,9 @@ LOCAL_PATH := device/irulu/crane_bc1003
 # Android 11 shipping API level (needed for memfd + modern VNDK)
 PRODUCT_SHIPPING_API_LEVEL := 30
 
+# Ignore VINTF kernel check because it won't line up anyways
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Low-RAM / 1 GB tablet configuration
 $(call inherit-product, frameworks/native/build/tablet-10in-xhdpi-2048-dalvik-heap.mk)
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -38,6 +41,8 @@ PRODUCT_PACKAGES += \
     libGLES_mesa \
     gralloc.minigbm \
     hwcomposer.drm_minigbm \
+    android.hardware.drm@1.0-impl \
+    android.hardware.drm@1.0-service \
     android.hardware.graphics.allocator@2.0-impl \
     android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
