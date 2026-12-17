@@ -34,6 +34,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.gralloc=minigbm \
     ro.hardware.hwcomposer=drm_minigbm \
     ro.hardware.egl=mesa \
+    hwc.drm.device=/dev/dri/card1 \
     debug.drm.mode.force=1024x600
 
 # Mesa3D (Lima + KMSRO) + minigbm + drm_hwcomposer + Graphics HIDL HALs
@@ -47,9 +48,7 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     android.hardware.graphics.composer@2.1-impl \
-    android.hardware.graphics.composer@2.1-service \
-    android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service
+    android.hardware.graphics.composer@2.1-service
 
 # Health / Battery (AXP209) & Power HALs
 PRODUCT_PACKAGES += \
@@ -76,8 +75,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service \
-    android.hardware.gatekeeper@1.0-impl \
-    android.hardware.gatekeeper@1.0-service
+    android.hardware.gatekeeper@1.0-service.software
 
 # Rootdir (ramdisk + vendor init/fstab/ueventd)
 PRODUCT_COPY_FILES += \
